@@ -76,7 +76,7 @@
     - "Spectroscopic analysis"
     - "Representation learning"
   image: "pub_50.jpg"
-  abstract: >>
+  abstract: >
     Raman spectroscopy combined with artificial intelligence enables bacterial classification from weak and overlapping spectral signatures. 
     The meaning of predictions, however, depends on the measurement and on evidence connecting spectral variation to microbial identity. 
     This review examines spontaneous Raman and surface enhanced Raman studies to distinguish model feature attribution from molecular assignment 
