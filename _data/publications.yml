@@ -75,8 +75,16 @@
   themes:
     - "Spectroscopic analysis"
     - "Representation learning"
-  image: ""
-  abstract: ""
+  image: "pub_50.jpg"
+  abstract: >>
+    Raman spectroscopy combined with artificial intelligence enables bacterial classification from weak and overlapping spectral signatures. 
+    The meaning of predictions, however, depends on the measurement and on evidence connecting spectral variation to microbial identity. 
+    This review examines spontaneous Raman and surface enhanced Raman studies to distinguish model feature attribution from molecular assignment 
+    and biological interpretation. We consider how sample history, adsorption, excitation, calibration, and data representation shape the 
+    information available to a classifier. Isotope substitution, molecular standards, fractionation, and complementary chemical measurement 
+    provide different tests of proposed signal origin. We then assess how these principles inform rapid and portable analysis, distinguishing 
+    spectral exposure from specimen processing and total reporting time. Progress requires models, reference data, and acquisition procedures 
+    to be evaluated together, with clearly defined prediction targets and independent validation under the intended measurement conditions.
   
 
 - id: 49
@@ -109,13 +117,15 @@
   authors: "Mincheol Park, Hyena Suh, Jun-Young Cho, Junghoon Noh , Sohyeon Kim, Yeonjin Ko, Joonyoung F. Joung*, and Boyoung Y. Park*"
   journal: "Green Chem."
   year: 2026
-  ref: "accepted"
+  vol: 28
+  issue: 45
+  pages: "17486–17496"
   doi: "https://doi.org/10.1039/D6GC04811K"
   code: ""
   dataset: ""
   themes:
     - "Quantum chemical modeling"
-  image: ""
+  image: "pub_48.png "
   abstract: >
     Oxidative dehydrogenation of N-heterocycles often relies on transition-metal catalysts, photocatalysts, biocatalysts, or stoichiometric 
     oxidants, increasing material inputs and downstream separation requirements. Here we show that the reaction proceeds under visible light 
