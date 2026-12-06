@@ -125,7 +125,7 @@
   dataset: ""
   themes:
     - "Quantum chemical modeling"
-  image: "pub_48.png "
+  image: "pub_48.png"
   abstract: >
     Oxidative dehydrogenation of N-heterocycles often relies on transition-metal catalysts, photocatalysts, biocatalysts, or stoichiometric 
     oxidants, increasing material inputs and downstream separation requirements. Here we show that the reaction proceeds under visible light 
