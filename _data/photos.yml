@@ -3,6 +3,57 @@
 # Images re-fetched through Wix's fit transform (bounded <=1600px) for the web; originals
 # remain on Wix. Order matches the live gallery (newest first). No captions invented.
 
+- image: photos/202612_MRS_Best_Poster_Nominee.jpg
+  title: "2026.11.29-12.04. 2026 MRS Fall Meeting & Exhibit, Boston"
+  caption: "Best Poster Award Nominee! 축하합니다, 지환 🎉"
+  alt: "Jihwan Kim smiling in front of his poster with a Best Poster Award Nominee ribbon"
+
+- image: photos/202612_MRS_Poster (3).jpg
+  title: "2026.11.29-12.04. 2026 MRS Fall Meeting & Exhibit, Boston"
+  caption: "SAIL 포스터 두 장 (Board #253, #254)"
+  alt: "Jihwan Kim, Joonyoung Joung, and Seonbin Kim in front of two SAIL posters"
+
+- image: photos202612_MRS_Poster (2).jpg
+  title: "2026.11.29-12.04. 2026 MRS Fall Meeting & Exhibit, Boston"
+  caption: "OPRD-Imp: a dataset of experimentally observed impurities and side products in multi-step pharmaceutical syntheses - 김희정, 김선빈, 김지환"
+  alt: "Heejeong Kim presenting the OPRD-Imp poster with Joonyoung Joung"
+
+- image: photos/202612_MRS_Poster (4).jpg
+  title: "2026.11.29-12.04. 2026 MRS Fall Meeting & Exhibit, Boston"
+  caption: "Encoding composition-dependent intermolecular interactions into learned molecular representations - 김지환"
+  alt: "Jihwan Kim standing next to his poster at the MRS Fall Meeting"
+  
+- image: photos/202612_MRS_Poster (1).jpg
+  title: "2026.11.29-12.04. 2026 MRS Fall Meeting & Exhibit, Boston"
+  caption: "An AI-Ready Solubility Database for Materials Design across Organic and Inorganic Chemical Spaces - 김선빈"
+  alt: "Seonbin Kim standing next to his poster at the MRS Fall Meeting"
+
+- image: photos/202612_MIT (2).jpg
+  title: "2026.12. MIT, Cambridge"
+  caption: "MIT Great Dome 앞에서"
+  alt: "Four SAIL members giving thumbs up in front of the MIT Great Dome"
+
+- image: photos/202612_MIT (1).jpg
+  title: "2026.12. MIT, Cambridge"
+  caption: "노을 지는 Killian Court"
+  alt: "Four SAIL members laughing in front of the columns at MIT Killian Court"
+
+- image: photos/202612_Quincy_Market.jpg
+  title: "2026.12. Quincy Market, Boston"
+  caption: "Merry Christmas from Boston 🎄"
+  alt: "Group selfie in front of the Christmas tree at Quincy Market"
+
+- image: photos/202612_DUMBO.jpg
+  title: "2026.12. DUMBO, New York"
+  caption: "Manhattan Bridge 포토 스팟"
+  alt: "Group selfie on a DUMBO street with the Manhattan Bridge in the background"
+
+- image: photos/202612_Aladdin.jpg
+  title: "2026.12. Broadway, New York"
+  caption: "Aladdin @ New Amsterdam Theatre"
+  alt: "Group selfie holding an Aladdin Playbill inside the New Amsterdam Theatre"
+
+  
 - image: photos/261016_개교80주년_기념식.jpg
   title: "2026.10.16. 정준영 교수 공로상 수상"
   caption: "정준영 교수 공로상(우수논문) 수상 - 국민대학교 개교 80주년 기념식"
