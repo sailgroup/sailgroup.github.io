@@ -32,6 +32,17 @@
 #                (the colon is added).
 # ---------------------------------------------------------------------------
 
+- date: "2027-01-01"
+  display_date: "January 2027"
+  category: people
+  title: "Heejeong moves to UBC as a postdoctoral researcher"
+  body: "Heejeong Kim (김희정) is joining the group of Prof. Jason Hein at the University of British Columbia as a postdoctoral researcher in January 2027. Congratulations, Heejeong, and thank you for everything you did at SAIL!"
+  link: "/people/heejeong-kim/"
+  link_text: "Alumni page"
+  links:
+    - text: "Hein Group, UBC"
+      url: "https://groups2.chem.ubc.ca/jheints1/"
+
 - date: "2026-10-30"
   display_date: ""
   category: publication
