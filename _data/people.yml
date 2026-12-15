@@ -65,6 +65,14 @@
   joined: "2026-09-01"
   github: https://github.com/yyoo-1
 
+- name: Sanghyuk Lee
+  status: current
+  name_ko: 이상혁
+  role: UROP
+  email: 030903lsh@kookmin.ac.kr
+  photo: Sanghyuk_Lee.jpg
+  slug: sanghyuk-lee
+  joined: "2026-12-17"
 
 - name: Heejeong Kim
   status: alumni
