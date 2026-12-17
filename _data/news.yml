@@ -42,7 +42,15 @@
   links:
     - text: "Hein Group, UBC"
       url: "https://groups2.chem.ubc.ca/jheints1/"
-
+      
+- date: "2026-12-17"
+  display_date: "December 2026"
+  category: people
+  title: "Sanghyuk joins the lab"
+  body: "Sanghyuk Lee (이상혁) joins SAIL as an undergraduate researcher (UROP)."
+  link: "/members/sanghyuk-lee/"
+  link_text: "Member page"
+  
 - date: "2026-10-30"
   display_date: ""
   category: publication
