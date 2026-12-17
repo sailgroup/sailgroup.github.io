@@ -44,11 +44,11 @@
       url: "https://groups2.chem.ubc.ca/jheints1/"
       
 - date: "2026-12-17"
-  display_date: "December 2026"
+  display_date: ""
   category: people
-  title: "Sanghyuk joins the lab"
-  body: "Sanghyuk Lee (이상혁) joins SAIL as an undergraduate researcher (UROP)."
-  link: "/members/sanghyuk-lee/"
+  title: "Sanghyeok joins the lab"
+  body: "Sanghyeok Lee (이상혁) joins SAIL as an undergraduate researcher (UROP)."
+  link: "/members/sanghyeok-lee/"
   link_text: "Member page"
   
 - date: "2026-10-30"
