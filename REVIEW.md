@@ -1888,5 +1888,17 @@ The tab, home-screen and app icons changed from Kookmin's emblem to the SAIL wor
   /publications/, Bing's endpoint 200, Naver 200. `livecmp.js`: 122 of 122 text files
   identical, 301 image URLs 200. `text-check.py` against the deployed artifact: 0 lines gone
   or changed, 0 added. The map test on the live site: 73 of 73.
+- **After the deploy** Lighthouse found that a link to the map (`?view=map`) showed the list
+  first and then jumped: layout shift 0.372 at 1,440px, performance 81. Fixed on `dev` (run
+  51641105244, e365517): 0.001 and 99. The map test has a group for it now (80 checks; it
+  fails on the live page of 1954225), and the map follows a late font in the same frame. All
+  80 passed, WebKit and Firefox 20 of 20, `functional.js` 22 of 22, text against the live
+  site 0 lines changed. Waiting for the maintainer's word to go live.
+- **Lighthouse on the live site** (one run each): 100 in all four categories for / and
+  /publications/ on a desktop; on a phone performance 86 to 95 and 100 in the other three for
+  /, /publications/, /publications/37/, /research/ and /news/.
+- **Found outside the site:** Kookmin's page on the PI (kookmin.ac.kr/user/professor/30/view.do),
+  first on Naver for "국민대 정준영 교수 연구실", and its article of 2025-10-22 still link to the
+  old Wix site, which is still up (2026-12-25).
 - **The reference** is named in the script's comment and D79 only, as recommended; the
   maintainer approved the deploy without asking for a line on the page.
