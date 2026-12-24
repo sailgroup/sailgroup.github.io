@@ -2912,6 +2912,12 @@ Changes D9 for one page: the Research page's Korean is shown on a page of its ow
   text in the order of the list, and Tab goes down them.
 - **The reference:** the idea is sungsoo-ahn.github.io's, whose figure says "Figure inspired
   by Kirill Neklyudov." No code or picture of it is used; `pubs-map.js` names both in its
-  comment. A line on the page itself is for the maintainer to decide.
+  comment. The page itself carries no line for it (recommended to the maintainer, who approved
+  the deploy without asking for one).
+- **Opened from a link** (found after the deploy, by Lighthouse): `?view=map` showed the list
+  for a moment, then the map, and the page jumped (layout shift 0.37 at 1,440px). A line in
+  the head, `pubs-first.js`, now keeps the papers out of sight until the map is drawn, and the
+  stylesheet shows the list after 3 seconds if the map's script never comes. The list's own
+  address does not change.
 - **Not done:** stations for research areas or people (nothing in `_data` ties a paper to an
   area), the map on the home page, and the map as the default view.

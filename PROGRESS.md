@@ -429,5 +429,5 @@ Status: live. Phase 8 (mobile / SEO / security polish) complete; site deployed t
 - **Phase 48 (2026-12-25):** a Map view of the publications beside the list, the PI's request
   through the maintainer (D79): a switch at the end of the title's row, a line per topic and
   a station per paper, drawn from the list itself, with titles at their size on phones. The
-  list is unchanged and stays the default. On `dev`, waiting for the maintainer's word to go
-  live. Results in `REVIEW.md` section 48.
+  list is unchanged and stays the default. Deployed (main run 51638346455) and verified live.
+  Results in `REVIEW.md` section 48.

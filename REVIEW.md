@@ -1884,5 +1884,9 @@ The tab, home-screen and app icons changed from Kookmin's emblem to the SAIL wor
   only.
 - **The older tests:** `functional.js` 22 of 22, after its number of person pages went from 13
   to 14 (a member the PI added); `qa-site.js`, 77 pages, 168 loads, no problems.
-- **Open:** the deploy, and a line on the page for the reference, are the maintainer's to
-  decide.
+- **Live** (main run 51638346455, 07691cb to 1954225, on the maintainer's word): IndexNow sent
+  /publications/, Bing's endpoint 200, Naver 200. `livecmp.js`: 122 of 122 text files
+  identical, 301 image URLs 200. `text-check.py` against the deployed artifact: 0 lines gone
+  or changed, 0 added. The map test on the live site: 73 of 73.
+- **The reference** is named in the script's comment and D79 only, as recommended; the
+  maintainer approved the deploy without asking for a line on the page.
