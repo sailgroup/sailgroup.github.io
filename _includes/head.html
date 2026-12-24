@@ -13,6 +13,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src {% if page.video and site.data.home.interview %}https://www.youtube-nocookie.com{% else %}'none'{% endif %}; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'">
 
   {%- comment -%}Pretendard is self-hosted (assets/fonts/pretendard/) so the site has zero external origins. Its CSS lazy-loads only the woff2 subsets a page actually needs (92 unicode-range chunks), with font-display:swap.{%- endcomment -%}
+  {%- comment -%}A page's `first_script` runs before anything is drawn, so it goes before the stylesheets and stays tiny. Only Publications has one (D79).{%- endcomment -%}
+  {%- if page.first_script %}
+  <script src="{{ '/assets/js/' | append: page.first_script | append: '.js' | relative_url }}"></script>
+  {%- endif %}
   <link rel="stylesheet" href="{{ '/assets/fonts/pretendard/pretendard.css' | relative_url }}">
 
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

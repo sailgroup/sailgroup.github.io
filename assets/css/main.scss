@@ -1434,6 +1434,10 @@ a.pub__thumb:hover .pub__figure { transform: scale(1.05); }
    and stations take the pointer. A line is cased in white, so the one on top reads as a
    bridge over the other where two cross. A paper on one line is a dot in that line's
    colour, one on several a white station with a dark edge. */
+/* An address that asks for the map: nothing of the papers until it is drawn (pubs-first.js),
+   or, if its script never comes, the list after 3 seconds. */
+.to-map .pubs { visibility: hidden; animation: pubs-late 0s 3s forwards; }
+@keyframes pubs-late { to { visibility: visible; } }
 .pubs-map { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; }
 .pubs-map__leaders path { stroke: var(--line-2); stroke-width: 1; transition: stroke 0.15s ease, opacity 0.2s ease; }
 .pubs-map__case { stroke: #fff; }

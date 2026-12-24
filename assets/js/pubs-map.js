@@ -19,6 +19,7 @@
 // Kirill Neklyudov; the layout, the drawing and the code here are the lab's own.
 (function () {
   "use strict";
+  document.documentElement.classList.remove("to-map"); // pubs-first.js: nothing is drawn before this script ends
   var pubs = document.querySelector(".pubs");
   var main = document.querySelector(".pubs__main");
   var view = document.querySelector(".pubs-view");
