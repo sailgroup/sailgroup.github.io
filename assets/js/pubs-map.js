@@ -359,13 +359,16 @@
     var plan = stations(shown.map(function (p) { return p.topics.map(function (i) { return lines.indexOf(i); }); }), S);
     var at = plan.at, first = plan.first, last = plan.last, off = plan.off;
     var width = Math.max(plan.width, wide ? 256 : S === LARGE ? 176 : 88);
-    // Every size is read above, before this changes the page.
+    // Every size is read above, before this changes the page. The height is held until the
+    // papers have their places, or the page is short for a moment and Firefox scrolls up.
+    main.style.minHeight = main.offsetHeight + "px";
     pubs.classList.add("is-map");
     if (!wide && pubs.classList.contains("is-wide")) unplace();
     pubs.classList.toggle("is-wide", wide);
     pubs.classList.toggle("is-small", S === SMALL);
     pubs.style.setProperty("--map-w", width * u + "px");
     place(shown, wide, rem);
+    main.style.minHeight = "";
     settle(plan, shown.map(function (p) { return p.y / u; }), width, S);
 
     // To the page: the drawing sits between the two columns, or at the left of the one.
