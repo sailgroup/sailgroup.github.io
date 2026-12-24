@@ -146,6 +146,12 @@ Article"`). Most papers instead use the structured `vol:` / `issue:` / `pages:`,
 which gives an auto-formatted *vol* (issue), pages line; `vol` takes precedence
 over `ref` when both are present.
 
+The Publications page has a second view, Map (the switch at the end of the title's row,
+`/publications/?view=map`): a line for each topic, a station for each paper on the lines of
+its `themes`. `assets/js/pubs-map.js` draws it in the browser from the list, so a new paper
+or topic is on it without another edit (D79). A paper with no topic is a grey station on no
+line, and a topic with one paper is a dot.
+
 A larger copy of the paper's figure can sit beside its thumbnail, named after it
 with `-full` (for `pub-42.jpg`, `assets/images/pubs/pub-42-full.jpg`). The paper
 page then shows it under the title, and a click or tap opens it in the viewer;

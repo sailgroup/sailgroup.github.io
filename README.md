@@ -24,6 +24,7 @@ YAML 형식 오류 등)에는 빌드 단계에서 검증되어 무엇을 고쳐�
 | 사진 | `assets/images/photos/` 에 이미지 업로드 후 `_data/photos.yml` |
 | 연구 분야 | `_data/research.yml` (영어 연구 페이지 `/research/` 와 홈 화면에 제목·본문 전문·그림이 함께 표시. 한국어 `overview.ko`·`title_ko`·`body_ko` 는 한국어 연구 페이지 `/research/ko/` 에 표시되고, 비어 있는 항목은 그 자리에 영어가 나옴. 그림 설명과 캡션은 영어 그대로. D65) |
 | 주제(테마) | `_data/themes.yml` (필터 칩의 개수·색·이름·순서를 한 곳에서 편집) |
+| 논문 지도 (Publications 오른쪽 위 `Map`) | 따로 고칠 파일이 없음. 논문의 `themes` 로 자동으로 그려지고, 논문을 추가하면 지도에도 나옴 (주제 하나가 선 하나, 논문 하나가 역 하나. D79) |
 | 모집(Positions) | `_data/positions.yml` (박사후연구원·대학원생·학부 연구생 안내, 학부 모집 프로젝트) |
 
 저자 목록의 PI 이름 `Joonyoung F. Joung` 은 자동으로 굵게 표시됩니다. 랩 논문의 저자 목록에 있는 PI·멤버·동문의

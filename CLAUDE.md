@@ -35,7 +35,10 @@ domain `https://sail.kookmin.ac.kr`.
   `pub_sort.rb` orders a person's merged publication list; `people_groups.rb` (the `in_group`
   filter) puts each alumnus in a row by `group:` or else `role`
 - `_layouts/` (`default`, `page`, `person`, `publication`), `_includes/` (shared markup),
-  `assets/` — templates, partials, styles (`assets/css/main.scss`), JS, images
+  `assets/`: templates, partials, styles (`assets/css/main.scss`), JS, images.
+  `assets/js/pubs-map.js` draws the Publications page's Map view (`?view=map`, the List / Map
+  switch at the end of the title's row) from the papers in the list: a line per topic, a
+  station per paper. Nothing in `_data` is written for it, and the list stays the default (D79)
 - top-level pages: `index.html` and `index-ko` (/ko/, the home in Korean that no page links;
   both bodies are `_includes/home-page.html`, D66), `research` and `research-ko`
   (/research/ko/, the same page in Korean; both bodies are `_includes/research-page.html`,
@@ -120,7 +123,8 @@ domain `https://sail.kookmin.ac.kr`.
   text-heavy block with the lab's own figures. The header switches to the menu button at
   68.75em (1100px at the default font size; `main.scss`, `nav.js` and `pubs.js` hold the
   width, keep them in sync); at the same width the footer's links and Contact go from three
-  columns to two, and the Publications finder moves from beside the list to above it. The
+  columns to two, and the Publications finder moves from beside the list to above it (on the
+  map it is above at every width, D79). The
   footer's links follow `navigation.yml`; the home page has no Contact section (the footer
   carries it, D43). Under
   the footer's Contact address the email, the phone and the GitHub mark (`github_org`, D55)

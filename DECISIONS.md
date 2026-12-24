@@ -2870,3 +2870,48 @@ Changes D9 for one page: the Research page's Korean is shown on a page of its ow
   changed pages (Bing 200, Naver 200). Siyeol In's line as Kookmin's list of departments
   names it: main run 43721698292 (ee24ab6 to a4edc61), IndexNow 2 pages.
 - **Check:** `REVIEW.md` section 47.
+
+## D79: A Map view of the publications, beside the list (the PI's request, 2026-12-19; built 2026-12-25)
+
+- **Asked:** the PI, on KakaoTalk to the maintainer (2026-12-19), liked how
+  https://sungsoo-ahn.github.io/ joins its papers with lines ("여기 홈피에 논문들 선에서
+  연결되게 만든거 되게 멋있어보인다"). The maintainer answered that on the lab's site the
+  letters would become too small to read and that the reference drops the figure on phones;
+  the PI agreed. The maintainer then asked for both (2026-12-25): the list as it is, and a
+  switch at the top right that shows the papers that way.
+- **What it is:** a metro map. A topic of `_data/themes.yml` is a line in its colour, a paper
+  is a station on the lines of its topics, newest at the top, under the same year headings.
+  The papers on the map are the list's own (title, venue, topics, link), laid out again by
+  `assets/js/pubs-map.js`, which draws the lines in an SVG. The number, the figure, the
+  authors and the links to the publisher stay in the list and on the paper's page.
+- **The list does not change:** it is the default, and its text, places and colours are the
+  same as before; the title's row gains the switch, shown only with JavaScript, like the
+  search box. The new words on the page are "List" and "Map". The choice goes in the address
+  (`?view=map`), so a link, a reload or Back from a paper opens the same view; the menu's
+  link opens the list. Printing gives the list, which has every author.
+- **The size of the letters,** the reason the maintainer first said no: titles are 15px on
+  the cards and 15px on a phone, where the lines run in 88px at the left and the text takes
+  the rest. The topics are written on every paper, so no one has to tell the colours apart.
+- **Three layouts, by the width of the page's column:** from 56rem two columns of cards with
+  the lines between them; from 40rem one column with the lines at the left; under that the
+  phone's. Tried in the browser at 1,440px: (a) the search and topics kept at the left with
+  cards on both sides (cards too narrow, titles of five lines); (b) all cards on one side
+  (twice as long, half of it empty); (c) the search and topics above, the full width for the
+  map. (c) was taken: it is nearest the reference and the shortest page, 5,461px where the
+  list is 12,008px.
+- **How the lines are placed:** first the order of the lines from left to right at every
+  paper, by going down the papers and keeping the orders with the fewest crossings (6 for
+  the 51 papers and 7 topics); then where each runs, as the least sideways movement (a
+  minimum cut), with small shifts made dear so a line turns seldom and clearly. Lines bend
+  at 45 degrees and one passes over another with a white gap. Nothing is kept in `_data`: the
+  map is worked out in the browser (about 35ms on a desktop), again when the search, a topic or the
+  width changes. Over eight lines side by side a simpler order is used.
+- **Pointing:** a topic under the mouse (its button, its name on a paper, its line) keeps its
+  colour while the others fade; a click on a line chooses its topic. A paper and its station
+  mark each other. The SVG is hidden from screen readers and takes no focus: the papers are
+  text in the order of the list, and Tab goes down them.
+- **The reference:** the idea is sungsoo-ahn.github.io's, whose figure says "Figure inspired
+  by Kirill Neklyudov." No code or picture of it is used; `pubs-map.js` names both in its
+  comment. A line on the page itself is for the maintainer to decide.
+- **Not done:** stations for research areas or people (nothing in `_data` ties a paper to an
+  area), the map on the home page, and the map as the default view.

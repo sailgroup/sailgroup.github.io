@@ -1850,3 +1850,39 @@ The tab, home-screen and app icons changed from Kookmin's emblem to the SAIL wor
   and 에너지반도체화학공학과 (new colleges 바이오융합대학 and 양자융합대학). The notes keep
   today's names: the change is for new students, and whether students already enrolled move
   is not known. In March 2027 look at english.kookmin.ac.kr's list again.
+
+## 48. The Map view of the publications (2026-12-25, D79)
+
+- **CI** (dev run 51629014513, bfb1548): green. The checks below are on its artifact unless
+  they say otherwise.
+- **The list is as it was.** `text-check.py` against the live site, 76 pages: 0 lines gone or
+  changed, 0 added; two labels hidden without JavaScript, "List" and "Map". The place, size,
+  colours and font of all 1,711 elements of /publications/ at eight widths (320 to 2,560px),
+  the working copy against the live site: only the title's row differs (its two boxes; the
+  title and everything under it stay where they were).
+- **The map,** a new local test (73 checks, Chrome): the switch by mouse, Space and Enter, the
+  address (and opened from it), Back to the same place, five quick clicks; every topic, a search, a
+  search with no result; a line, a paper and a station under the mouse and clicked; Tab down
+  the papers; the window resized six times, each equal to a fresh page; the browser's text
+  size at 24 and 32px; 20 widths from 320 to 3,200px with no sideways scroll, no overlap, each
+  station level with its title and in its topic's colour; printing; reduced motion; no
+  JavaScript; axe (WCAG 2.2 A and AA) 0 on both views at 1,440 and 390px; no console message.
+- **WebKit 26.6 and Firefox 155:** 20 checks each at 1,440, 1,024, 820, 390 and 320px passed.
+- **The order of the lines** against a search of every order: the same number of crossings on
+  the lab's 51 papers (6), on every pair of topics and on lists cut short; one random list in
+  about 1,300 had one crossing more.
+- **Found and fixed on the way:** the list 1 to 50px lower on narrow pages because of the
+  switch; the two-column places kept when the window became narrow; papers left faded after a
+  click on the topic under the mouse; long words past the edge at a large text size on a
+  phone; the cards' top edge missing in Windows contrast themes; Back from a paper landing
+  higher up in Firefox (the page was short for a moment while the map was drawn); every line
+  grey when themes.css came late (seen once in WebKit; the stylesheet colours them now); two
+  script warnings.
+- **Speed** (the working copy): the map is drawn again in 30 to 39ms at 1,440px; the first
+  switch takes about 0.15s there and 0.85s at 390px with the processor slowed four times, most
+  of it the browser's own layout. `pubs-map.js` is 26KB, 9KB compressed, loaded on this page
+  only.
+- **The older tests:** `functional.js` 22 of 22, after its number of person pages went from 13
+  to 14 (a member the PI added); `qa-site.js`, 77 pages, 168 loads, no problems.
+- **Open:** the deploy, and a line on the page for the reference, are the maintainer's to
+  decide.
