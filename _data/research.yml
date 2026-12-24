@@ -62,8 +62,8 @@ areas:
       데이터 뒤에 숨은 물리를 먼저 배우고, 그 물리를 모델이 존중하도록 만드는 법을
       배웁니다.
     figure: research-properties.jpg
-    figure_w: 1000
-    figure_h: 728
+    figure_w: 1400
+    figure_h: 857
     figure_alt: >-
       Deep learning model relating chromophore and solvent structure to optical
       properties

@@ -806,9 +806,7 @@ a.tag:hover { background: var(--fill-2); color: var(--ink); }
 .area-row:first-child { border-top: 0; padding-top: 0; }
 .area-row--nofig { grid-template-columns: 1fr; }
 .area-row__fig {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
+  display: block;
   padding: 0.5rem;
   background: #fff;
   border-radius: var(--radius);
@@ -817,21 +815,18 @@ a.tag:hover { background: var(--fill-2); color: var(--ink); }
   transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
 }
 .area-row__fig:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line), 0 10px 24px rgba(0, 0, 0, 0.07); }
-.area-row__fig img { width: 100%; height: 100%; object-fit: contain; }
+/* The frame fits the figure, as on Research (D80); the cap is for a tall one to come. */
+.area-row__fig img { display: block; width: 100%; height: auto; max-height: 24rem; object-fit: contain; }
 .area-row h3 { font-size: var(--fs-md); line-height: 1.35; letter-spacing: -0.01em; }
 .area-row__link { color: inherit; transition: color 0.15s ease; }
 .area-row__link:hover { color: var(--orange-ink); }
 .area-row p { margin-top: 0.45rem; color: var(--ink-2); max-width: 55ch; }
 /* From 1000px the text keeps a reading measure (55ch: 66 to 70 characters a line on
    average and never more than 75 in Pretendard, where 1ch is a digit's width; the whole row
-   gave 105 to 113) and the figure column takes the rest of the row. The figure box is as
-   tall as the text beside it, so every row is balanced: the 4:1 database figure gets a
-   short wide box, a long text a tall one. Narrower, the 208px column keeps its 4:3 box. */
+   gave 105 to 113) and the figure column takes the rest of the row. */
 @media (min-width: 1000px) {
-  .area-row { grid-template-columns: minmax(0, 1fr) minmax(0, 55ch); align-items: stretch; }
+  .area-row { grid-template-columns: minmax(0, 1fr) minmax(0, 55ch); }
   .area-row--nofig { grid-template-columns: minmax(0, 1fr); }
-  .area-row__fig { position: relative; aspect-ratio: auto; min-height: 156px; }
-  .area-row__fig img { position: absolute; inset: 0.5rem; width: calc(100% - 1rem); height: calc(100% - 1rem); }
 }
 
 /* --- People --------------------------------------------------------------- */
@@ -1491,15 +1486,15 @@ a.pub__thumb:hover .pub__figure { transform: scale(1.05); }
 .cover figcaption { margin-top: 0.75rem; font-size: var(--fs-xs); color: var(--muted); }
 
 /* --- Photos gallery ------------------------------------------------------- */
-/* Four columns from 720px (31 photos: seven rows of four and one of three; three columns at
-   768 left one photo alone), two from 494px, one below; photos.html's `sizes` follows these
-   widths. A photo alone in the last row is centred at the width of one column. */
-.gallery { display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fill, minmax(13.75rem, 1fr)); }
+/* Four columns from 720px (three at 768 left one photo alone), two below: one to a row, 42
+   photos were 14 phone screens (D80). photos.html's `sizes` follows these widths. A photo
+   alone in the last row is centred at the width of one column. */
+.gallery { display: grid; gap: var(--space-sm); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 720px) {
   .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .gallery > :last-child:nth-child(4n+1):not(:first-child) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 3 * var(--space-sm)) / 4); }
 }
-@media (min-width: 494px) and (max-width: 719px) {
+@media (max-width: 719px) {
   .gallery > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--space-sm)) / 2); }
 }
 .gallery__item {
@@ -1973,8 +1968,7 @@ body.no-scroll { overflow: hidden; }
   /* Each figure above its title and text, at its own proportions: in an 88px side column
      the wide figures (up to 4:1) were drawn a few pixels tall. */
   .area-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
-  .area-row__fig { aspect-ratio: auto; justify-self: start; width: 100%; max-width: 480px; }
-  .area-row__fig img { height: auto; max-height: 220px; }
+  .area-row__fig { justify-self: start; width: 100%; max-width: 480px; }
   .area-row p { font-size: var(--fs-sm); }
 }
 
