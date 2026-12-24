@@ -1437,10 +1437,11 @@ a.pub__thumb:hover .pub__figure { transform: scale(1.05); }
 .pubs-map { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; }
 .pubs-map__leaders path { stroke: var(--line-2); stroke-width: 1; transition: stroke 0.15s ease, opacity 0.2s ease; }
 .pubs-map__case { stroke: #fff; }
+.pubs-map__track { stroke: var(--c, var(--muted)); }
 .pubs-map__line { transition: opacity 0.2s ease; }
 .pubs-map__line.is-off { opacity: 0.14; }
 .pubs-map__stop {
-  fill: var(--muted);
+  fill: var(--c, var(--muted));
   stroke: #fff;
   stroke-width: 0.125rem;
   transform-box: fill-box;

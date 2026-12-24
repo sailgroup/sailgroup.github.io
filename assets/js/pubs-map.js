@@ -28,9 +28,10 @@
 
   var buttons = all("[data-view]", view);
   var groups = all(".year-group", main);
-  // The topics, in the order of themes.yml, with the colour the finder shows them in.
+  // The topics, in the order of themes.yml. The class gives a line and its stations the
+  // topic's colour (themes.css), as it does the topic's name on a paper.
   var topics = all('.pub-filter:not([data-theme=""])').map(function (b) {
-    return { name: b.getAttribute("data-theme"), button: b, color: getComputedStyle(b).getPropertyValue("--c").trim() };
+    return { name: b.getAttribute("data-theme"), button: b, tint: " tag--" + b.getAttribute("data-theme-slug") };
   });
   var papers = all(".pub", main).map(function (el) {
     var names = (el.getAttribute("data-themes") || "").split("|");
@@ -383,9 +384,9 @@
       var d = "M" + f(X(at[first[t]][t], t)) + " " + f(shown[first[t]].y);
       for (var r = first[t] + 1; r <= last[t]; r++) d += bend(t, r);
       if (first[t] === last[t]) return;
-      var g = make("g", { "class": "pubs-map__line", "data-topic": topic }, layers[1]);
+      var g = make("g", { "class": "pubs-map__line" + topics[topic].tint, "data-topic": topic }, layers[1]);
       make("path", { "class": "pubs-map__case", d: d, "stroke-width": f((S.w + 4) * u) }, g);
-      make("path", { "class": "pubs-map__track", d: d, stroke: topics[topic].color, "stroke-width": f(S.w * u) }, g);
+      make("path", { "class": "pubs-map__track", d: d, "stroke-width": f(S.w * u) }, g);
       make("path", { "class": "pubs-map__hit", d: d, "stroke-width": f(14 * u) }, g);
     });
 
@@ -407,10 +408,9 @@
     shown.forEach(function (p, r) {
       var stop = at[r].stop, x = X(stop), half = stop.half * u, R = S.r * u;
       p.leader = make("path", { d: "M" + f(x) + " " + f(p.y) + "H" + f(p.side ? left + width * u : left) }, layers[0]);
-      var shared = stop.lines.length > 1;
-      p.stop = make("rect", { "class": "pubs-map__stop" + (shared ? " pubs-map__stop--shared" : ""),
+      var tint = stop.lines.length > 1 ? " pubs-map__stop--shared" : stop.lines.length ? topics[p.topics[0]].tint : "";
+      p.stop = make("rect", { "class": "pubs-map__stop" + tint,
         x: f(x - half), y: f(p.y - R), width: f(2 * half), height: f(2 * R), rx: f(R) }, layers[2]);
-      if (stop.lines.length === 1) p.stop.style.fill = topics[p.topics[0]].color;
       p.stop.addEventListener("click", function () { p.link.click(); });
       p.stop.addEventListener("pointerenter", function () { point(p, true); });
       p.stop.addEventListener("pointerleave", function () { point(p, false); });
