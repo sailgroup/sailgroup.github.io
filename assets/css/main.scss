@@ -1294,7 +1294,7 @@ a.pub__thumb:hover .pub__figure { transform: scale(1.05); }
 .btn:active, a.tag:active, .people-nav a:active, .lang-nav a:active, .pubs-pill__clear:active, .pubs-pill__count:active, .site-footer .footer-icon:active { transform: scale(0.96); }
 .pubs-pill__clear svg { width: 16px; height: 16px; }
 @media (min-width: 68.8125em) {
-  .pubs-pill { display: none; }
+  .pubs:not(.is-map) ~ .pubs-pill { display: none; }
 }
 
 /* One column below 68.75em: the search, then the topics in one row that scrolls sideways
@@ -1303,8 +1303,9 @@ a.pub__thumb:hover .pub__figure { transform: scale(1.05); }
    the container's side padding inside it, so the first capsule lines up with the text;
    the block padding keeps the focus ring inside the scroll box. The years are left out:
    the list is short enough to scroll. */
-@media (max-width: 68.75em) {
-  .pubs { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+@mixin finder-above {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
   .pubs__rail { position: static; max-height: none; overflow: visible; gap: var(--space-sm); padding: 0; margin: 0; }
   .pub-search { max-width: 34rem; }
   .pub-years { display: none; }
@@ -1334,9 +1335,127 @@ a.pub__thumb:hover .pub__figure { transform: scale(1.05); }
   .pub-filter.is-active .pub-filter__dot { box-shadow: 0 0 0 1.5px #fff; }
   .pubs-count { min-height: 0; padding-top: var(--space-2xs); }
 }
+@media (max-width: 68.75em) {
+  .pubs { @include finder-above; }
+}
 @media (max-width: 68.75em) and (pointer: coarse) {
   .pub-toolbar { scrollbar-width: none; }
   .pub-toolbar::-webkit-scrollbar { display: none; }
+}
+
+/* --- Publications: the List / Map switch and the map (D79) ------------------ */
+/* The switch sits at the end of the title's row, so it stays where it is while the page
+   under it changes; its negative margins keep the row as tall as the title alone. A
+   segmented control like the people and language menus (.people-nav). */
+.page-head--view { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 0.5rem; margin-bottom: 0.5rem; }
+.page-head--view h1 { margin-bottom: 0; }
+.pubs-view { flex: none; display: inline-flex; gap: 2px; margin-block: -0.5rem; padding: 3px; border-radius: 1.25rem; background: var(--fill); font-size: var(--fs-sm); }
+.pubs-view[hidden] { display: none; }
+.pubs-view button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem 0.4rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  color: var(--ink-2);
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s var(--ease-out);
+}
+.pubs-view button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.55); }
+.pubs-view button:active { transform: scale(0.96); }
+.pubs-view button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.pubs-view svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+@media (max-width: 23.75em) { .pubs-view svg { display: none; } .pubs-view button { padding-inline: 0.8rem; } }
+
+/* The map (pubs-map.js): the same papers, without their number, figure, authors and links to
+   the publisher, set around a drawing with a line per topic and a station per paper. The
+   finder goes above it, as on narrow pages, and its topics wrap instead of scrolling.
+   --map-w, the drawing's width, comes from the script. */
+.pubs.is-map {
+  @include finder-above;
+  @media (min-width: 45.0625em) { .pub-toolbar { flex-wrap: wrap; } }
+  .pubs__main { position: relative; }
+  .pub__aside, .pub__authors, .pub-badge { display: none; }
+  .year-group { position: relative; margin-top: 1rem; }
+  .year-group + .year-group { margin-top: 1.5rem; }
+  .pubs-bib { margin-top: var(--space-lg); }
+  .pub-list { display: block; } /* a long word at a large text size must not widen it */
+
+  /* One column, the drawing at its left. */
+  .pub {
+    display: block;
+    position: relative;
+    margin-left: calc(var(--map-w, 6rem) + 0.875rem);
+    padding-block: 0.75rem;
+    transition: opacity 0.2s ease;
+  }
+  .pub:not(.is-hidden) ~ .pub:not(.is-hidden) { border-top: 0; }
+  .year-label { padding-left: calc(var(--map-w, 6rem) + 0.875rem); }
+  .pub__title { font-size: 1rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .pub__foot { margin-top: 0.4rem; }
+  .pub__themes { margin: 0; padding: 0; border: 0; gap: 0.25rem 0.875rem; }
+  .tag { min-height: 1.25rem; padding: 0; background: none; white-space: normal; }
+  a.tag:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+  .pub.is-off { opacity: 0.35; }
+}
+.pubs.is-map.is-small .pub__title { font-size: 0.9375rem; }
+
+/* Two columns of cards, the drawing between them. A card is a link to the paper as a whole
+   (the title's link covers it) and lifts under the pointer, as the home page's news do. */
+.pubs.is-map.is-wide {
+  .year-label { padding-left: 0; }
+  .pub {
+    position: absolute;
+    right: 0;
+    width: calc((100% - var(--map-w)) / 2);
+    margin: 0;
+    padding: 0.8rem 1rem 0.85rem;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.09);
+    transition: opacity 0.2s ease, box-shadow 0.3s var(--ease-out);
+  }
+  .pub.is-left { right: auto; left: 0; }
+  .pub__title { font-size: 0.9375rem; }
+  .pub__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .pub__themes { position: relative; width: fit-content; flex: 0 1 auto; }
+  .pub.is-at { box-shadow: var(--shadow-lift); }
+  .pub:has(.pub__link:focus-visible) { outline: 2px solid var(--orange-ink); outline-offset: 2px; }
+  .pub__link:focus-visible { outline: 0; }
+}
+
+/* The drawing lies over the years' hairlines and under nothing it would hide: only its lines
+   and stations take the pointer. A line is cased in white, so the one on top reads as a
+   bridge over the other where two cross. A paper on one line is a dot in that line's
+   colour, one on several a white station with a dark edge. */
+.pubs-map { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; }
+.pubs-map__leaders path { stroke: var(--line-2); stroke-width: 1; transition: stroke 0.15s ease, opacity 0.2s ease; }
+.pubs-map__case { stroke: #fff; }
+.pubs-map__line { transition: opacity 0.2s ease; }
+.pubs-map__line.is-off { opacity: 0.14; }
+.pubs-map__stop {
+  fill: var(--muted);
+  stroke: #fff;
+  stroke-width: 0.125rem;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s var(--ease-out), opacity 0.2s ease;
+}
+.pubs-map__stop--shared { fill: #fff; stroke: var(--ink); }
+.pubs-map__stop.is-at { transform: scale(1.25); }
+.pubs-map__stop.is-off { opacity: 0.2; }
+.pubs-map__leaders .is-at { stroke: var(--ink); }
+.pubs-map__leaders .is-off { opacity: 0.3; }
+.pub-filter.is-traced { background: var(--fill-2); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .pubs-map__hit { stroke: transparent; pointer-events: stroke; cursor: pointer; }
+  .pubs-map__stop { pointer-events: all; cursor: pointer; }
 }
 
 /* --- Journal covers ------------------------------------------------------- */
@@ -1903,8 +2022,11 @@ body.no-scroll { overflow: hidden; }
   .site-header::after, .subnav::after, .zoom-hint::after, .video__mark::after, .pubs-pill::after, body::after { display: none; }
   .brand img, .brand-kmu img, .pub-badge img, .paper__logo { forced-color-adjust: none; background: #fff; border-radius: 4px; }
   .footer-kmu img { forced-color-adjust: none; background: #1f1f1f; border-radius: 4px; }
-  .people-nav a[aria-current="page"], .lang-nav a[aria-current="page"], .pub-filter.is-active, .tag.is-on { outline: 2px solid Highlight; outline-offset: -2px; }
+  .people-nav a[aria-current="page"], .lang-nav a[aria-current="page"], .pub-filter.is-active, .tag.is-on, .pubs-view button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
   .pub-search__input { border: 1px solid CanvasText; }
+  .pubs.is-map.is-wide .pub { outline: 1px solid CanvasText; }
+  .pubs-map__case, .pubs-map__stop { stroke: Canvas; }
+  .pubs-map__stop--shared { fill: Canvas; stroke: CanvasText; }
   .site-footer .footer-icon { border: 1px solid LinkText; }
 }
 @media (forced-colors: active) and (min-width: 68.8125em) {
@@ -1913,7 +2035,7 @@ body.no-scroll { overflow: hidden; }
 }
 
 @media print {
-  .site-header, .site-footer, .pubs__rail, .pubs-pill, .zoom-hint, .video, .skip-link, body::after { display: none; }
+  .site-header, .site-footer, .pubs__rail, .pubs-view, .pubs-pill, .zoom-hint, .video, .skip-link, body::after { display: none; }
   /* A paper, a person, a CV line or a figure is never cut at the foot of a sheet. */
   .pub, .person, .cv__item, figure { break-inside: avoid; }
   .pubs { display: block; }

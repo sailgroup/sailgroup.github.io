@@ -3,10 +3,15 @@ layout: default
 title: Publications
 description: "국민대학교 화학부 정준영 교수 연구실 논문. Papers from the Spectroscopy and AI Lab (SAIL) at Kookmin University: machine learning for chemistry and spectroscopy, newest first."
 permalink: /publications/
-scripts: [pubs]
+scripts: [pubs, pubs-map]
 ---
-<div class="container page-head">
+<div class="container page-head page-head--view">
   <h1>Publications</h1>
+  {%- comment -%}Two views of the same papers (D79): the list below, or a map with a line for each topic and a station for each paper, which pubs-map.js draws from the list. It stays hidden without JS, like the search box.{%- endcomment %}
+  <div class="pubs-view" role="group" aria-label="View" hidden>
+    <button type="button" data-view="list" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>List</button>
+    <button type="button" data-view="map" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1.5v4.3m0 4.4v4.3M11.5 1.5v2c0 2.2-1.6 3.1-4.4 3.9"/><circle cx="5" cy="8" r="2.2"/></svg>Map</button>
+  </div>
 </div>
 
 <section class="section section--tight">

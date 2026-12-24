@@ -14,10 +14,13 @@
   var empty = document.querySelector(".pubs-empty"); // "Show all papers", when nothing matches
   var search = document.querySelector(".pub-search");
   var input = document.getElementById("pub-q");
-  var pill = document.querySelector(".pubs-pill"); // the floating count below 68.75em
+  var pill = document.querySelector(".pubs-pill"); // the floating count while the finder is above
   var active = Object.create(null); // selected theme strings (multi-select, AND)
   var terms = []; // the search, folded and split at spaces (every word must match)
+  var pubs = document.querySelector(".pubs");
   var NARROW = window.matchMedia("(max-width: 68.75em)"); // one column (main.scss)
+  // The finder is above the papers, not beside them: a narrow page, or the map (pubs-map.js).
+  function above() { return NARROW.matches || pubs.classList.contains("is-map"); }
 
   // Lower case without accents, one UTF-16 unit for one, so a match's place in the folded
   // text is its place in the page's text (the search highlight needs it). "Jöung" is found
@@ -101,6 +104,7 @@
     if (empty) empty.hidden = shown > 0;
     if (pill) pill.querySelector("[data-pill-count]").textContent = shown === 0 ? "No papers" : line;
 
+    main.dispatchEvent(new Event("pubs:shown")); // the map view redraws itself (pubs-map.js)
     mark();
     saveToUrl();
     updatePill();
@@ -237,7 +241,7 @@
         apply();
       } else if (e.key === "Enter") {
         // Enter on a phone's keyboard closes it, so the results are in view.
-        if (NARROW.matches) input.blur();
+        if (above()) input.blur();
       }
     });
     // "/" anywhere outside a text field goes to the search (as on GitHub and in docs).
@@ -275,11 +279,11 @@
     requestAnimationFrame(function () { spyQueued = false; spy(); });
   }, { passive: true });
 
-  // --- The floating count (below 68.75em) ---------------------------------------------
+  // --- The floating count (below 68.75em, and on the map) ------------------------------
   var railSeen = true;
   function updatePill() {
     if (!pill) return;
-    var show = NARROW.matches && !railSeen && (Object.keys(active).length > 0 || terms.length > 0);
+    var show = above() && !railSeen && (Object.keys(active).length > 0 || terms.length > 0);
     pill.classList.toggle("is-shown", show);
     if (show) pill.removeAttribute("inert"); else pill.setAttribute("inert", "");
   }
@@ -289,6 +293,7 @@
       updatePill();
     }).observe(rail);
     if (NARROW.addEventListener) NARROW.addEventListener("change", updatePill);
+    pubs.addEventListener("pubs:view", updatePill);
     pill.querySelector(".pubs-pill__count").addEventListener("click", function () {
       rail.scrollIntoView({ block: "start" });
       if (input && !search.hidden) input.focus({ preventScroll: true });
