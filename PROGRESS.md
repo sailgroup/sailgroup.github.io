@@ -431,3 +431,9 @@ Status: live. Phase 8 (mobile / SEO / security polish) complete; site deployed t
   a station per paper, drawn from the list itself, with titles at their size on phones. The
   list is unchanged and stays the default. Deployed (main run 51638346455) and verified live.
   Results in `REVIEW.md` section 48.
+- **Phase 49 (2026-12-25):** from a review of the site as it is, at the maintainer's request
+  (D80): the whole JACS Au figure on Home and Research (its right edge was cut off), the
+  home page's research figures in frames that fit them, and two photos to a row on phones.
+  On `dev`, waiting for the maintainer's word to go live, with the fix for the map opened
+  from a link (Phase 48). A draft of the paper page, the figure beside the abstract, waits
+  for a decision. Results in `REVIEW.md` section 49.

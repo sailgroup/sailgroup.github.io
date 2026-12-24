@@ -1902,3 +1902,24 @@ The tab, home-screen and app icons changed from Kookmin's emblem to the SAIL wor
   old Wix site, which is still up (2026-12-25).
 - **The reference** is named in the script's comment and D79 only, as recommended; the
   maintainer approved the deploy without asking for a line on the page.
+
+## 49. The whole JACS Au figure, home figures in frames that fit, photos two to a row on phones (2026-12-25, D80)
+Build: dev run 51652256361 (b605763).
+- **Text:** `text-check.py` against the live site: 0 lines gone, changed or added on 76 pages.
+- **Home figures** (share of the frame the figure fills, before and after): 70, 39, 49 and
+  24% to 92, 91, 91 and 85% at 1440px; 54, 30, 37 and 18% to 90, 88, 89 and 82% at 1024px;
+  the phone's frames as before (80% to 88%). The rows and the page keep their heights at 768px and up.
+- **Photos** at 320, 390, 430, 493, 600 and 719px: two columns, no sideways scroll, the viewer
+  opens; four columns from 720px as before. The page at 390px: 13,950px to 5,152px.
+- **Chrome:** `qa-site.js` over every page in four parts: NO PROBLEMS. `functional.js` 22 of 22.
+- **WebKit 26.6:** `webkit-check.cjs`: 76 pages at three sizes, the menus, the viewers and the people
+  grids, no fault in the site. The alumni check still expected only
+  undergraduates; it now reads every group's row (one postdoctoral researcher since
+  2026-12-13).
+- **Map:** its scripts and the Publications page are byte for byte those of e365517, which passed
+  80 of 80, and no rule of the map changed. The whole map test could not finish this time (other
+  work held the processor at 100%); it is to be run again before the deploy.
+- **Draft of the paper page** (not in the build): on the 11 papers at 1000, 1440 and 2560px the
+  figure and the abstract start level, nothing overflows or is distorted, and at 1440px nine
+  figures are 534px wide (373px to 564px now) and the two that have only a thumbnail stay at
+  360px; at 390 and 999px every box is where it is now.

@@ -2921,3 +2921,25 @@ Changes D9 for one page: the Research page's Korean is shown on a page of its ow
   address does not change.
 - **Not done:** stations for research areas or people (nothing in `_data` ties a paper to an
   area), the map on the home page, and the map as the default view.
+
+## D80: The whole JACS Au figure, home figures in frames that fit, two photos to a row on phones (the maintainer's request, 2026-12-25)
+The maintainer asked what in the site as it is could still be better; these are the points
+they approved from that review. No text changed.
+- **`research-properties.jpg`** (Home and Research, the first area) was cut off at its right
+  edge, about a sixth of its width, so the table of measured and predicted values was missing. D42
+  had left it for the PI or the maintainer. It is now the whole Figure 2 of the paper
+  (10.1021/jacsau.1c00035, CC BY-NC-ND) from the publisher's 1752x1072 file, scaled to
+  1400x857, checked against the copy in PMC (mean difference 0.52 of 255).
+- **Home research figures:** from 1000px each sat in a box as tall as the text beside it,
+  and filled 24% to 70% of it at 1440px. The frame now fits the
+  figure, as on Research, with its top level with the area's title. Centred on the text, as
+  on Research, was tried: between the rows' lines the figures then sat at four heights.
+- **Photos on phones:** two to a row below 720px (it was one below 494px, 14 screens of
+  photos). The page at 390px goes from 16.5 screens to 6.1. `sizes` follows: a phone at 3x
+  takes the 480px file, 2.8 pixels to the point.
+- **Waiting for the maintainer:** a paper's figure beside its abstract from 1000px, a draft
+  shown on 2026-12-25 and not in the site: for the 11 papers whose figure is at most 570px
+  wide under the title (1, 6, 11, 13, 15, 16, 19, 22, 28, 33, 37). The other papers' figures
+  are wider and would shrink beside the text. The draft is in `.qa/d80/`.
+- **For the PI:** the order of the Korean and English abstracts, and "10^60" with a
+  superscript (D65).
