@@ -496,9 +496,10 @@
     return [main.clientWidth, main.offsetHeight].concat(papers.map(function (p) { return p.el.offsetHeight; })).join();
   }
   main.addEventListener("pubs:shown", draw);
-  function again() { if (on && sizes() !== drawn) draw(); }
-  var watch = new ResizeObserver(function () { requestAnimationFrame(again); }); // drawing resizes them too
-  [main].concat(papers.map(function (p) { return p.el; })).forEach(function (el) { watch.observe(el); });
+  // The width is watched on the title's row and the heights on the papers, not on their box,
+  // whose height the drawing itself sets: so it is drawn in the same frame, once.
+  var watch = new ResizeObserver(function () { if (on && sizes() !== drawn) draw(); });
+  [view.parentNode].concat(papers.map(function (p) { return p.el; })).forEach(function (el) { watch.observe(el); });
 
   view.hidden = false;
   if (new URLSearchParams(location.search).get("view") === "map") { press("map"); show(); }
