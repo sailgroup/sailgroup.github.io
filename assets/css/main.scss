@@ -728,7 +728,8 @@ sub { bottom: -0.25em; }
   box-shadow: 0 0 0 0.5px rgba(#000, 0.28), 0 2px 5px rgba(#000, 0.12), 0 14px 34px -6px rgba(#000, 0.3);
 }
 .is-loupe .loupe { opacity: 1; scale: 1; transition: opacity 0.12s ease, scale 0.5s $spring; }
-.is-loupe { cursor: none; }
+/* Named in full: .paper__zoom sets its cursor further down. */
+.paper__zoom.is-loupe { cursor: none; }
 /* The lens bends the whole square, so the circle is cut outside it. */
 .loupe__clip, .loupe__glass { position: absolute; inset: 0; display: block; overflow: hidden; }
 .loupe__clip { border-radius: 50%; }
