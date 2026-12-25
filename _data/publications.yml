@@ -99,6 +99,7 @@
   dataset: "https://doi.org/10.6084/m9.figshare.34075524"
   themes:
     - "Experimental dataset"
+    - "Reaction pathway prediction"
   image: ""
   abstract: >
     Predicting reaction impurities is a critical yet persistently data-limited challenge in pharmaceutical process chemistry. 
