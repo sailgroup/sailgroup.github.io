@@ -154,7 +154,8 @@ domain `https://sail.kookmin.ac.kr`.
   the PI (D27, D67). A person's papers from elsewhere link nobody (`_includes/pi-authors.html`).
 - A paper's larger figure `assets/images/pubs/<image base>-full.jpg` is optional: the paper page
   shows it under the title and opens it in the viewer (`assets/js/viewer.js`), else it shows the
-  thumbnail. Like the thumbnail, it must be the paper's own published graphical abstract or
+  thumbnail. From 1000px a figure at most 570px wide goes beside the abstract instead; the
+  template works it out (D80). Like the thumbnail, it must be the paper's own published graphical abstract or
   figure (D15, D50). BibTeX (each paper page and `/publications.bib`) is generated from
   `publications.yml` for every paper with a DOI, and for a paper without one from its arXiv
   or ChemRxiv preprint (D64; `_plugins/bibtex.rb`).

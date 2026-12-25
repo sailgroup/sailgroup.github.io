@@ -1916,10 +1916,14 @@ Build: dev run 51652256361 (b605763).
   grids, no fault in the site. The alumni check still expected only
   undergraduates; it now reads every group's row (one postdoctoral researcher since
   2026-12-13).
-- **Map:** its scripts and the Publications page are byte for byte those of e365517, which passed
-  80 of 80, and no rule of the map changed. The whole map test could not finish this time (other
-  work held the processor at 100%); it is to be run again before the deploy.
-- **Draft of the paper page** (not in the build): on the 11 papers at 1000, 1440 and 2560px the
-  figure and the abstract start level, nothing overflows or is distorted, and at 1440px nine
-  figures are 534px wide (373px to 564px now) and the two that have only a thumbnail stay at
-  360px; at 390 and 999px every box is where it is now.
+- **Map:** the whole test on this build once the processor was free: 80 of 80.
+- **Paper pages** (dev run 51730313250, 67b1e6a): on the 11 papers at 390, 999, 1000, 1440 and
+  2560px every box is where it was in the draft the maintainer saw; at 1440px nine figures are
+  534px wide (373px to 564px before) and the two that have only a thumbnail stay at 360px; at 390
+  and 999px every box is where it was before.
+- **That build again, whole:** `text-check.py` 0 lines gone, changed or added on 76 pages;
+  `qa-site.js` in four parts NO PROBLEMS; `functional.js` 22 of 22; `map-view.js` 80 of 80;
+  `webkit-check.cjs` 35 of 35.
+- **Live** (main run 51731696854, 2026-12-25): `livecmp.js` 166 files identical and 301 image
+  URLs 200; `text-check.py` 0 lines; `functional.js` 22 of 22; `map-view.js` 80 of 80. IndexNow:
+  76 pages, Bing and Naver HTTP 200.

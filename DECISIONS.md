@@ -2945,5 +2945,8 @@ they approved from that review. No text changed.
   that column and stay under the title. `_layouts/publication.html` sets the class
   (`paper--side`, `paper--thumb`) from the figure's size, so a new paper needs nothing. The
   maintainer saw it as a draft and approved it with the deploy (2026-12-25).
+- **Deployed** 2026-12-25 (main run 51731696854, 1954225 to 67b1e6a), with the map's fix from
+  D79. IndexNow sent all 76 pages: that fix's condition in `head.html` leaves an empty line
+  in every page's head, so each differed from the live one by that much.
 - **For the PI:** the order of the Korean and English abstracts, and "10^60" with a
   superscript (D65).
