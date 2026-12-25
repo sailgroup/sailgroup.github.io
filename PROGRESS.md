@@ -437,3 +437,8 @@ Status: live. Phase 8 (mobile / SEO / security polish) complete; site deployed t
   Then, approved from a draft, the figure beside the abstract on the 11 paper pages whose
   figure is narrow. Deployed (main run 51731696854) with the fix for the map opened from a
   link (Phase 48) and verified live. Results in `REVIEW.md` section 49.
+- **Phase 50 (2026-12-25):** the glass bends the page at its edge (Chromium with a mouse), a
+  capsule glides behind the menu's labels, the menu's text is darker, and a loupe follows the
+  mouse over the figure on a paper's page (D81), approved from a draft. Deployed (main runs
+  51744688596 and 51746958986, the second so that the script never holds up the first screen)
+  and verified live. Results in `REVIEW.md` section 50.

@@ -2981,4 +2981,6 @@ they approved from that review. No text changed.
   do; until then the piece has its CSS glass. Blocking time is back to what it was before D81.
 - **To take it back:** the script's line in `_layouts/default.html` turns off the bend, the
   gliding capsule and the loupe; the light is in `main.scss` (`$glass-rim`, `$glass-float`).
+- **Deployed** 2026-12-25: main run 51744688596 (67b1e6a to f970a28; the new script's line is in
+  every page, so IndexNow sent all 76), then 51746958986 (to ac27e46, the script alone, for the loading).
 - **Check:** `REVIEW.md` section 50.
