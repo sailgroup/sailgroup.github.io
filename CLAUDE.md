@@ -118,7 +118,9 @@ domain `https://sail.kookmin.ac.kr`.
   menu, the figures' zoom mark, the home video's play mark and the Publications capsule on
   phones (the `glass` mixin, light grey with a white rim, plain where the browser or the
   reader turns transparency off), and the viewer's buttons (dark); never on content or on
-  other glass. Hover lifts are kept
+  other glass, but for the loupe over the figure on a paper's page. `assets/js/glass.js` (D81)
+  bends the page at the edge of these pieces (Chromium with a mouse only), draws that loupe and
+  glides the capsule behind the menu's labels; without it the CSS glass stands by itself. Hover lifts are kept
   (maintainer's choice). Never shorten or hide PI-written text to fit a layout; balance a
   text-heavy block with the lab's own figures. The header switches to the menu button at
   68.75em (1100px at the default font size; `main.scss`, `nav.js` and `pubs.js` hold the

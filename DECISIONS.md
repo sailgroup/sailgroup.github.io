@@ -2950,3 +2950,30 @@ they approved from that review. No text changed.
   in every page's head, so each differed from the live one by that much.
 - **For the PI:** the order of the Korean and English abstracts, and "10^60" with a
   superscript (D65).
+
+## D81: Glass that bends the page at its edge, and a loupe over a paper's figure (the maintainer's request, 2026-12-25)
+- **Asked:** whether the Liquid Glass of D56 and D77 could be better. The maintainer saw a draft
+  beside the live site and took the recommendation on both parts: the glass everywhere, the
+  loupe on the paper pages only. No text changed.
+- **The bend** (`assets/js/glass.js`, new): in the last 12 to 16px of the header, its dropdown,
+  the zoom and video marks and the Publications capsule the page behind bends inward, as it
+  does at the rounded edge of a sheet of glass. The script works the shift out from Snell's law
+  (an index of 1.52, a convex squircle edge), draws it as a map on a canvas and hands it to an
+  SVG filter on the backdrop. D77 left refraction out because only Chromium applies one. That
+  still holds, so it is an addition there: with a mouse, and with neither reduced
+  transparency nor forced colours. Everywhere else the CSS glass stands by itself.
+- **Kept small:** a deeper edge or thicker glass mirrored the text under the bar and looked
+  untidy, and colours parted at the edge could not be seen on the bar and took three passes.
+- **The light** (every browser): one rim and one shadow for all the pieces, lit from the top
+  left; the viewer's buttons take the same in dark; the dropdown opens on a spring.
+- **The menu:** a light capsule glides behind the label under the mouse, not on the page one is
+  on, which has its orange line. The labels go from `--ink-2` to `--ink`: with the clearer
+  middle their contrast at its worst rises from 5.17 to 6.47 over photos and from 4.65 to 5.77 on black.
+- **The loupe:** a mouse resting 160ms on the figure of a paper's page gets a 190px glass that
+  shows the place under it 2.1 times as large. Scrolling, leaving or a click takes it away, and the
+  click opens the viewer as before. It is the one piece of glass over content (D56), and only
+  there: one comes to that page to study the figure, while on the home page a loupe nobody asked
+  for would cover it. Its edge bends in Chromium only, since Safari draws nothing through this filter.
+- **To take it back:** the script's line in `_layouts/default.html` turns off the bend, the
+  gliding capsule and the loupe; the light is in `main.scss` (`$glass-rim`, `$glass-float`).
+- **Check:** `REVIEW.md` section 50.

@@ -337,6 +337,7 @@ sections:
 | 홈 화면 구성 (최근 뉴스·연구·저널 표지) | `index.html` |
 | 상단 로고 | `assets/images/sail-logo.svg` (글자를 윤곽선으로 바꾼 그림. `sail-logo.png` 를 그대로 다시 그린 것) |
 | 사진·표지·그림을 크게 보는 창(뷰어) | `assets/js/viewer.js`, `_includes/lightbox.html` |
+| 상단 메뉴의 유리 효과, 논문 페이지 그림 위의 돋보기 | `assets/js/glass.js` (색과 빛은 `assets/css/main.scss` 의 `glass` 부분) |
 | 논문 BibTeX 항목 형식 | `_plugins/bibtex.rb` |
 | 전체 색상·글꼴·간격(디자인 토큰) | `assets/css/main.scss` 맨 위 `:root` |
 
