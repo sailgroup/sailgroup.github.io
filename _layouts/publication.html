@@ -9,8 +9,31 @@ layout: default
 {%- assign haspre = false -%}{%- if p.preprint_url and p.preprint_url != "" -%}{%- assign haspre = true -%}{%- endif -%}
 {%- assign hascode = false -%}{%- if p.code and p.code != "" -%}{%- assign hascode = true -%}{%- endif -%}
 {%- assign hasdataset = false -%}{%- if p.dataset and p.dataset != "" -%}{%- assign hasdataset = true -%}{%- endif -%}
+{%- comment -%}The figure's file and drawn size (see the figure below), and where it goes from 1000px: beside the abstract when it would be at most 570px wide under the title (paper--side; paper--thumb when only the 360px thumbnail exists, which keeps its size), else under the title, where it is wider than a column beside the text would be (D80). Without CI's image sizes it stays under the title.{%- endcomment -%}
+{%- assign side = "" -%}
+{%- assign fullfile = nil -%}{%- assign fw = nil -%}{%- assign fh = nil -%}
+{%- if hasimg -%}
+  {%- assign figpath = 'pubs/' | append: p.image -%}
+  {%- assign figbase = p.image | split: "." | pop | join: "." -%}
+  {%- assign fullpath = 'pubs/' | append: figbase | append: '-full.jpg' -%}
+  {%- assign fullrel = '/assets/images/' | append: fullpath -%}
+  {%- assign fullfile = site.static_files | where: "path", fullrel | first -%}
+  {%- if fullfile -%}{%- assign figpath = fullpath -%}{%- endif -%}
+  {%- assign figurl = '/assets/images/' | append: figpath | relative_url -%}
+  {%- assign gi = site.data.generated_images[figpath] -%}
+  {%- if gi and gi.w and gi.h -%}
+    {%- assign fw = gi.w -%}{%- assign fh = gi.h -%}
+    {%- if gi.h > 420 -%}{%- assign fw = gi.w | times: 420.0 | divided_by: gi.h | round -%}{%- assign fh = 420 -%}{%- endif -%}
+  {%- endif -%}
+  {%- assign has_abstract = false -%}
+  {%- if p.abstract_ko and p.abstract_ko != "" -%}{%- assign has_abstract = true -%}{%- elsif p.abstract and p.abstract != "" -%}{%- assign has_abstract = true -%}{%- endif -%}
+  {%- if has_abstract and fw and fw <= 570 -%}
+    {%- assign side = " paper--side" -%}
+    {%- unless fullfile -%}{%- assign side = " paper--side paper--thumb" -%}{%- endunless -%}
+  {%- endif -%}
+{%- endif -%}
 <section class="section section--tight">
-  <div class="container">
+  <div class="container{{ side }}">
     <p class="back-link"><a class="link" href="{{ '/publications/' | relative_url }}">Publications</a></p>
 
     {%- comment -%}Journal logo at the left, topic tags at the right; each tag links to the Publications list filtered by that topic. A paper without a logo (a submitted one) has only the tags, which then start at the left (an empty placeholder used to push them to the far right).{%- endcomment %}
@@ -42,20 +65,7 @@ layout: default
         {%- endif -%}
       </div>
       {%- if hasimg -%}
-      {%- comment -%}The graphical abstract, under the title at every width (most are wider than 3:2, and beside the title a 2:1 figure was 428px wide). The larger copy pubs/<base>-full.jpg is shown when it exists (looked up in site.static_files) and opens in the viewer on a click or tap (viewer.js; the link to the image works without JS); otherwise the thumbnail, at its own size. It is in the first screenful, so it is not lazy-loaded. width/height reserve its box before the file arrives, so the abstract below does not jump: its pixel size from CI's _data/generated_images.json, scaled down to the 420px cap in main.scss, so the frame (the img's own border) always fits the drawn image. Without that file the CSS applies the same cap.{%- endcomment -%}
-      {%- assign figpath = 'pubs/' | append: p.image -%}
-      {%- assign figbase = p.image | split: "." | pop | join: "." -%}
-      {%- assign fullpath = 'pubs/' | append: figbase | append: '-full.jpg' -%}
-      {%- assign fullrel = '/assets/images/' | append: fullpath -%}
-      {%- assign fullfile = site.static_files | where: "path", fullrel | first -%}
-      {%- if fullfile -%}{%- assign figpath = fullpath -%}{%- endif -%}
-      {%- assign figurl = '/assets/images/' | append: figpath | relative_url -%}
-      {%- assign gi = site.data.generated_images[figpath] -%}
-      {%- assign fw = nil -%}{%- assign fh = nil -%}
-      {%- if gi and gi.w and gi.h -%}
-        {%- assign fw = gi.w -%}{%- assign fh = gi.h -%}
-        {%- if gi.h > 420 -%}{%- assign fw = gi.w | times: 420.0 | divided_by: gi.h | round -%}{%- assign fh = 420 -%}{%- endif -%}
-      {%- endif -%}
+      {%- comment -%}The graphical abstract, under the title (most are wider than 3:2, and beside the title a 2:1 figure was 428px wide), or beside the abstract when it is narrow (paper--side, above). The larger copy pubs/<base>-full.jpg is shown when it exists (looked up in site.static_files) and opens in the viewer on a click or tap (viewer.js; the link to the image works without JS); otherwise the thumbnail, at its own size. It is in the first screenful, so it is not lazy-loaded. width/height reserve its box before the file arrives, so the abstract below does not jump: its pixel size from CI's _data/generated_images.json, scaled down to the 420px cap in main.scss, so the frame (the img's own border) always fits the drawn image. Without that file the CSS applies the same cap.{%- endcomment -%}
       {%- capture figimg -%}<img src="{{ figurl }}" alt="Graphical abstract for {{ p.title | strip_html | escape }}"{% if fw %} width="{{ fw }}" height="{{ fh }}"{% endif %} fetchpriority="high">{%- endcapture -%}
       <figure class="paper__figure">
         {%- if fullfile %}

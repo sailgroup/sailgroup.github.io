@@ -2937,9 +2937,13 @@ they approved from that review. No text changed.
 - **Photos on phones:** two to a row below 720px (it was one below 494px, 14 screens of
   photos). The page at 390px goes from 16.5 screens to 6.1. `sizes` follows: a phone at 3x
   takes the 480px file, 2.8 pixels to the point.
-- **Waiting for the maintainer:** a paper's figure beside its abstract from 1000px, a draft
-  shown on 2026-12-25 and not in the site: for the 11 papers whose figure is at most 570px
-  wide under the title (1, 6, 11, 13, 15, 16, 19, 22, 28, 33, 37). The other papers' figures
-  are wider and would shrink beside the text. The draft is in `.qa/d80/`.
+- **Paper pages:** from 1000px a figure that would be at most 570px wide under the title sits
+  beside the abstract, level with its heading: 11 papers (1, 6, 11, 13, 15, 16, 19, 22, 28, 33,
+  37). Under the title it left two thirds of the page empty and pushed the abstract off the
+  first screen. Nine fill their column (534px wide at 1440px, 373px to 564px before); the two
+  with only a thumbnail (11, 15) keep it at 360px. The other papers' figures are wider than
+  that column and stay under the title. `_layouts/publication.html` sets the class
+  (`paper--side`, `paper--thumb`) from the figure's size, so a new paper needs nothing. The
+  maintainer saw it as a draft and approved it with the deploy (2026-12-25).
 - **For the PI:** the order of the Korean and English abstracts, and "10^60" with a
   superscript (D65).

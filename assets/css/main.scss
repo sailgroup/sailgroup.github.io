@@ -2225,6 +2225,30 @@ body.no-scroll { overflow: hidden; }
 .paper__cite-copy { padding: 0.35rem 0.95rem; font-size: var(--fs-xs); }
 .paper__cite-copy[hidden] { display: none; } /* .btn's inline-flex would show it */
 .paper__cite-status { font-size: var(--fs-xs); color: var(--muted); }
+/* From 1000px a figure that would be at most 570px wide under the title sits beside the
+   abstract instead, level with its heading, and fills its column (paper--side, set in
+   _layouts/publication.html, D80): under the title it left two thirds of the page empty and
+   pushed the abstract off the first screen. The head's box gives its children to this grid
+   (display: contents); rows 1 to 3 are the back link, the logo with the topics, and the
+   title. The last row takes what is left, so the figure never stretches the text's rows. A
+   paper with only the 360px thumbnail keeps it at that size (paper--thumb). */
+@media (min-width: 1000px) {
+  .paper--side {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto auto 1fr;
+    column-gap: var(--space-xl);
+  }
+  .paper--thumb { grid-template-columns: 360px minmax(0, 1fr); }
+  .paper--side > *, .paper--side .paper__head-main { grid-column: 1 / -1; }
+  .paper--side > .paper__head { display: contents; }
+  .paper--side .paper__figure { grid-column: 1; grid-row: 4 / span 4; margin-top: var(--space-xl); }
+  .paper--side .paper__zoom, .paper--side .paper__zoom img { width: 100%; }
+  .paper--side .paper__figure img { height: auto; max-height: 40rem; object-fit: contain; }
+  .paper--side > .paper__abstract, .paper--side > .paper__abstract-en, .paper--side > .paper__cite { grid-column: 2; max-width: none; }
+  .paper--side > .paper__abstract { grid-row: 4; }
+  .paper--side:not(.paper--thumb) > .paper__abstract p, .paper--side:not(.paper--thumb) > .paper__abstract-en p { max-width: none; }
+}
 
 
 /* Small layout utilities. Kept as classes (never inline style=) so the page CSP can
