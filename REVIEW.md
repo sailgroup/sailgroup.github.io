@@ -1927,3 +1927,20 @@ Build: dev run 51652256361 (b605763).
 - **Live** (main run 51731696854, 2026-12-25): `livecmp.js` 166 files identical and 301 image
   URLs 200; `text-check.py` 0 lines; `functional.js` 22 of 22; `map-view.js` 80 of 80. IndexNow:
   76 pages, Bing and Naver HTTP 200.
+
+## 50. A draft, not on the site: glass that bends the page, and a loupe over the figures (2026-12-25)
+Two separate questions for the maintainer; nothing of it is in the templates, styles or scripts here.
+- **The glass:** the page bends in the last 12 to 16px of the header, its dropdown, the zoom and
+  video marks and the Publications capsule (an SVG filter from Snell's law), and a light capsule
+  glides behind the menu's labels. The bend needs Chromium and a mouse; Safari, Firefox and
+  phones get the same light without it. The menu's text goes to `--ink`.
+- **The loupe:** a mouse resting on a figure that opens in the viewer gets a 2.1 times magnifier.
+- **Contrast of the menu's text at its worst**, live and draft: 7.72 and 12.19 on the home page,
+  5.17 and 6.47 over photos, 4.65 and 5.77 on black, 4.75 and 5.77 in the dropdown.
+- **Scrolling** at 1440px, 2x, Intel Iris Xe, 239 frames on each of two pages, twice: median 16.7ms
+  for both; frames over 25ms, live 0 and draft 1.
+- **Checks on the final draft:** `qa-site.js` in four parts NO PROBLEMS; `functional.js` 22 of 22;
+  `map-view.js` 80 of 80; `webkit-check.cjs` 35 of 35; the loupe shows the place under the mouse
+  within 1px on 8 figures. Not tried: Firefox, a real iPhone, a real Android phone.
+- **Seen on the way, in the live build too:** where the map takes more than 3 seconds to draw
+  (a processor slowed 10 times), the list shows first, as meant, and the page then moves by 0.153.
