@@ -51,8 +51,12 @@
   function map(w, h, r, bezel, p, clear) {
     var c = document.createElement("canvas");
     c.width = w + 2 * PAD; c.height = h + 2 * PAD;
-    var g = c.getContext("2d"), im = g.createImageData(c.width, c.height), d = im.data;
+    // Kept off the graphics card: the picture is read straight back.
+    var g = c.getContext("2d", { willReadFrequently: true }), im = g.createImageData(c.width, c.height), d = im.data;
     var cx = w / 2, cy = h / 2, bx = cx - r, by = cy - r;
+    // Between the rounded ends a row is one colour (r is never less than the bezel): it is
+    // worked out once, at column `from`, and filled in up to `to`.
+    var whole = new Uint32Array(d.buffer), from = Math.ceil(cx - bx), to = Math.floor(cx + bx);
     for (var y = -PAD, o = 0; y < h + PAD; y++) {
       for (var x = -PAD; x < w + PAD; x++, o += 4) {
         var px = x + 0.5 - cx, py = y + 0.5 - cy, qx = Math.abs(px) - bx, qy = Math.abs(py) - by, nx = 0, ny = 0, dist;
@@ -65,6 +69,11 @@
         var k = Math.max(0, Math.min(1, (t - clear) / (1 - clear)));
         d[o + 2] = 255 * k * k * (3 - 2 * k);
         d[o + 3] = 255;
+        if (x === from && to - from > 1) {
+          var skip = to - from - 1;
+          whole.fill(whole[o / 4], o / 4 + 1, o / 4 + 1 + skip);
+          x += skip; o += 4 * skip;
+        }
       }
     }
     g.putImageData(im, 0, 0);
@@ -128,23 +137,33 @@
     new ResizeObserver(draw).observe(el, { box: "border-box" });
   }
 
+  // One lens at a time, each when the page has loaded and has nothing to do: until then the
+  // piece has its CSS glass, and nothing here holds up the first screen.
+  var jobs = [];
+  function next() {
+    if (jobs.length) window.requestIdleCallback(function () { jobs.shift()(); next(); }, { timeout: 1500 });
+  }
+
   var brands = navigator.userAgentData && navigator.userAgentData.brands || [];
   var chromium = brands.some(function (b) { return b.brand === "Chromium"; });
   if (chromium && mouse.matches && !opaque.matches && window.ResizeObserver) {
     var header = document.querySelector(".site-header");
-    if (header) lens(header, "lens-header", {
-      bezel: 16, thick: 9, blur: 9, tint: 0.62, rim: 0.3, clear: 0.1,
-      box: function (e) {
-        var s = getComputedStyle(e, "::before");
-        return [e.offsetWidth - parseFloat(s.left) - parseFloat(s.right), e.offsetHeight - parseFloat(s.top) - parseFloat(s.bottom)];
-      }
+    if (header) jobs.push(function () {
+      lens(header, "lens-header", {
+        bezel: 16, thick: 9, blur: 9, tint: 0.62, rim: 0.3, clear: 0.1,
+        box: function (e) {
+          var s = getComputedStyle(e, "::before");
+          return [e.offsetWidth - parseFloat(s.left) - parseFloat(s.right), e.offsetHeight - parseFloat(s.top) - parseFloat(s.bottom)];
+        }
+      });
     });
     Array.prototype.forEach.call(document.querySelectorAll(".subnav"), function (e, i) {
-      lens(e, "lens-subnav-" + i, { radius: 16, bezel: 14, thick: 8, blur: 11, tint: 0.62, rim: 0.3, clear: 0.1 });
+      jobs.push(function () { lens(e, "lens-subnav-" + i, { radius: 16, bezel: 14, thick: 8, blur: 11, tint: 0.62, rim: 0.3, clear: 0.1 }); });
     });
     Array.prototype.forEach.call(document.querySelectorAll(".zoom-hint, .video__mark, .pubs-pill"), function (e, i) {
-      lens(e, "lens-mark-" + i, { bezel: 12, thick: 9, blur: 2, tint: 0.46, rim: 0.16, clear: 0.15 });
+      jobs.push(function () { lens(e, "lens-mark-" + i, { bezel: 12, thick: 9, blur: 2, tint: 0.46, rim: 0.16, clear: 0.15 }); });
     });
+    if (document.readyState === "complete") next(); else window.addEventListener("load", next);
   }
 
   /* 2. The loupe: on the paper pages only (D81), where one comes to study the figure. */

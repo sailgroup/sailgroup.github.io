@@ -2974,6 +2974,11 @@ they approved from that review. No text changed.
   click opens the viewer as before. It is the one piece of glass over content (D56), and only
   there: one comes to that page to study the figure, while on the home page a loupe nobody asked
   for would cover it. Its edge bends in Chromium only, since Safari draws nothing through this filter.
+- **Loading:** the first version held up the first screen on desktops (300ms of script on the home
+  page, most of it the canvas going through the graphics card), found after its deploy. The
+  maps are now kept off the card, work out each row's straight part once and are the same to the pixel
+  (4ms for the header), and each lens waits until the page has loaded and has nothing to
+  do; until then the piece has its CSS glass. Blocking time is back to what it was before D81.
 - **To take it back:** the script's line in `_layouts/default.html` turns off the bend, the
   gliding capsule and the loupe; the light is in `main.scss` (`$glass-rim`, `$glass-float`).
 - **Check:** `REVIEW.md` section 50.
