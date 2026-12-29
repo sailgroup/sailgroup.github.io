@@ -44,19 +44,23 @@
   title: "One-pot Synthesis of Indoloquinoline Derivatives via Friedel-Crafts Alkylation and Copper/O<sub>2</sub>-Mediated Cyclization"
   authors: "Eun Ji Bang, Joonyoung F. Joung*, Haye Min Ko*"
   journal: "Adv. Synth. Catal."
-  ref: "Accepted"
-  vol:  
-  issue:  
-  pages: ""
-  year: 2026
-  doi: ""
+  ref: ""
+  vol: 369 
+  issue: 1 
+  pages: "e70930"
+  year: 2027
+  doi: "http://doi.org/10.1002/adsc.70930"
   preprint_url: ""
   code: ""
   dataset: ""
   themes:
     - "Quantum chemical modeling"
-  image: ""
-  abstract: ""
+  image: "pub_51.jpg"
+  abstract: >
+    A synthetic method for the synthesis of indoloquinoline derivatives has been developed via Friedel–Crafts alkylation and CuI/O2-mediated cyclization 
+    of indoles with 2-aminobenzyl alcohols under CeCl3. Generally, while directing or leaving groups have been considered indispensable for the formation 
+    of the indoloquinoline framework through C─C/C─N bond formation, the present synthetic strategy employs commercially available substrates without the
+    need for such modifications. The reaction proceeds smoothly in protic solvents, such as methanol or ethanol, using molecular oxygen as the terminal oxidant.
   
 
 - id: 50
